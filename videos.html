@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom - Jetwin Education</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#050A14',
+                            primary: '#0EA5E9',
+                            secondary: '#6366F1',
+                            accent: '#F43F5E',
+                            surface: '#0F172A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body class="bg-brand-dark text-white font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-brand-dark/80"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-primary/20">
+                        J
+                    </div>
+                    <span
+                        class="font-heading font-bold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Jetwin<span
+                            class="text-brand-primary">Education</span></span>
+                </a>
+
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                        <a href="videos.html"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-white bg-white/5 backdrop-blur-sm border border-white/10">Classroom</a>
+                        <a href="about.html"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">About</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-b border-white/5">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-white/5">Home</a>
+                <a href="videos.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white bg-brand-primary/10">Classroom</a>
+                <a href="about.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-white/5">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="pt-32 pb-12 text-center bg-gradient-to-b from-brand-surface to-brand-dark border-b border-white/5">
+        <h1 class="text-4xl md:text-5xl font-bold font-heading mb-4">Chemistry Classroom</h1>
+        <p class="text-gray-400 max-w-2xl mx-auto px-4">Browse our collection of premium video lessons. Filter by topic
+            or search for specific concepts.</p>
+    </div>
+
+    <!-- Filter/Search Section (Visual Only for now) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto">
+                <button class="px-4 py-2 rounded-full bg-brand-primary text-white text-sm font-medium">All</button>
+                <button
+                    class="px-4 py-2 rounded-full bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 text-sm font-medium transition-colors">Organic</button>
+                <button
+                    class="px-4 py-2 rounded-full bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 text-sm font-medium transition-colors">Physical</button>
+                <button
+                    class="px-4 py-2 rounded-full bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 text-sm font-medium transition-colors">Inorganic</button>
+            </div>
+
+            <div class="relative w-full md:w-64">
+                <i class="ph ph-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                <input type="text" placeholder="Search lessons..."
+                    class="w-full bg-brand-surface border border-white/10 rounded-xl py-2 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-brand-primary/50 focus:ring-1 focus:ring-brand-primary/50 transition-all placeholder-gray-600">
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+        <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Videos will be injected here by JS -->
+            <div class="col-span-full text-center py-20 text-gray-500 animate-pulse">
+                Loading videos...
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-surface border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600 text-sm">
+            &copy; 2026 Jetwin Education. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Video Modal Container (handled by script.js) -->
+
+    <script src="script.js"></script>
+    <script>
+        // Inline script to initialize grid
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVideoGrid(videoData);
+        });
+    </script>
+</body>
+
+</html>

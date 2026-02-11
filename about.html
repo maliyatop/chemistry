@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Jetwin Education</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#050A14',
+                            primary: '#0EA5E9',
+                            secondary: '#6366F1',
+                            accent: '#F43F5E',
+                            surface: '#0F172A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body class="bg-brand-dark text-white font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-brand-dark/80"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-primary/20">
+                        J
+                    </div>
+                    <span
+                        class="font-heading font-bold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Jetwin<span
+                            class="text-brand-primary">Education</span></span>
+                </a>
+
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                        <a href="videos.html"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Classroom</a>
+                        <a href="about.html"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-white bg-white/5 backdrop-blur-sm border border-white/10">About</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-b border-white/5">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-white/5">Home</a>
+                <a href="videos.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-white/5">Classroom</a>
+                <a href="about.html"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-white bg-brand-primary/10">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- About Section -->
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
+            <div>
+                <span class="text-brand-primary font-semibold tracking-wider uppercase text-sm mb-2 block">About
+                    Us</span>
+                <h1 class="text-4xl md:text-5xl font-bold font-heading mb-6">Excellence in <br> <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Chemical
+                        Education</span></h1>
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    Jetwin Education is dedicated to simplifying the complex world of chemistry. Our mission is to
+                    provide high-quality, accessible education to students everywhere.
+                </p>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                    Whether you are preparing for advanced level exams or just curious about how the universe works at a
+                    molecular level, our structured video lessons and expert guidance are here to help you succeed.
+                </p>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-brand-surface p-4 rounded-xl border border-white/5">
+                        <i class="ph-fill ph-check-circle text-brand-primary text-2xl mb-2"></i>
+                        <h3 class="font-bold text-lg">Expert Tutors</h3>
+                        <p class="text-gray-500 text-sm">Qualified professionals with years of experience.</p>
+                    </div>
+                    <div class="bg-brand-surface p-4 rounded-xl border border-white/5">
+                        <i class="ph-fill ph-video text-brand-secondary text-2xl mb-2"></i>
+                        <h3 class="font-bold text-lg">HD Quality</h3>
+                        <p class="text-gray-500 text-sm">Wait less, learn more with optimized streaming.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-primary to-brand-secondary rounded-2xl transform rotate-3 opacity-20 filter blur-lg">
+                </div>
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1000&auto=format&fit=crop"
+                    alt="Lab"
+                    class="relative rounded-2xl shadow-2xl border border-white/10 w-full object-cover h-[500px]">
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="bg-brand-surface rounded-3xl border border-white/5 p-8 md:p-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold font-heading mb-4">Get in Touch</h2>
+                <p class="text-gray-400">Have questions? We are here to help.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-primary shrink-0">
+                            <i class="ph-fill ph-map-pin text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">Visit Us</h3>
+                            <p class="text-gray-400">123 Education Lane, Science City,<br>Colombo, Sri Lanka</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-secondary shrink-0">
+                            <i class="ph-fill ph-envelope-simple text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">Email Us</h3>
+                            <p class="text-gray-400">info@jetwineducation.com</p>
+                            <p class="text-gray-400">support@jetwineducation.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-accent shrink-0">
+                            <i class="ph-fill ph-phone text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-1">Call Us</h3>
+                            <p class="text-gray-400">+94 77 123 4567</p>
+                            <p class="text-gray-400">+94 11 234 5678</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="First Name"
+                            class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-primary transition-all">
+                        <input type="text" placeholder="Last Name"
+                            class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-primary transition-all">
+                    </div>
+                    <input type="email" placeholder="Email Address"
+                        class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-primary transition-all">
+                    <textarea placeholder="Your Message" rows="4"
+                        class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-primary transition-all"></textarea>
+
+                    <button type="submit"
+                        class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-primary to-brand-secondary text-white font-bold hover:shadow-lg hover:shadow-brand-primary/20 transition-all transform hover:-translate-y-1">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-surface border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600 text-sm">
+            &copy; 2026 Jetwin Education. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
