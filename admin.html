@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Jetwin Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #050A14; color: white; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8 text-blue-400">Admin Dashboard</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Input Form -->
+            <div class="glass p-6 rounded-2xl">
+                <h2 class="text-xl font-semibold mb-4">Add New Video</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">YouTube URL</label>
+                        <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-blue-500" oninput="extractData()">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-1">Title</label>
+                        <input type="text" id="title" placeholder="Video Title" class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-blue-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Category</label>
+                            <select id="category" class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-blue-500">
+                                <option value="Organic">Organic</option>
+                                <option value="Physical">Physical</option>
+                                <option value="Inorganic">Inorganic</option>
+                                <option value="General">General</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Duration</label>
+                            <input type="text" id="duration" placeholder="MM:SS" class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <div>
+                         <label class="block text-sm text-gray-400 mb-1">Description</label>
+                        <textarea id="description" rows="3" placeholder="Short description..." class="w-full bg-black/30 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-blue-500"></textarea>
+                    </div>
+
+                    <button onclick="generateCode()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-colors">
+                        Generate Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview & Code -->
+            <div class="space-y-8">
+                <!-- Preview -->
+                <div class="glass p-6 rounded-2xl">
+                    <h2 class="text-xl font-semibold mb-4">Preview</h2>
+                    <div id="previewCard" class="bg-[#0F172A] rounded-xl overflow-hidden border border-white/5 shadow-lg">
+                        <div class="aspect-video bg-gray-800 relative">
+                            <img id="prevThumb" src="" class="w-full h-full object-cover opacity-50">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i class="ph-fill ph-play text-white text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 id="prevTitle" class="font-bold text-lg mb-1">Video Title</h3>
+                            <p id="prevDesc" class="text-gray-400 text-sm line-clamp-2">Description will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Output -->
+                <div class="glass p-6 rounded-2xl">
+                    <h2 class="text-xl font-semibold mb-4">Generated Code</h2>
+                    <p class="text-xs text-gray-400 mb-2">Copy this and paste it into <code>videos.js</code> inside the array.</p>
+                    <textarea id="outputCode" readonly class="w-full h-32 bg-black/50 border border-white/10 rounded-lg p-2 font-mono text-xs text-green-400 focus:outline-none"></textarea>
+                    <button onclick="copyCode()" class="mt-2 text-sm text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                        <i class="ph ph-copy"></i> Copy to Clipboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function extractData() {
+            const url = document.getElementById('ytUrl').value;
+            let videoId = '';
+            
+            // Regex for YouTube ID
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+
+            if (match && match[2].length === 11) {
+                videoId = match[2];
+                const thumbUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+                
+                document.getElementById('prevThumb').src = thumbUrl;
+                document.getElementById('prevThumb').style.opacity = '1';
+                
+                // Fetch title (requires API key, so we'll skip automation for title to keep it simple/free)
+                // Just use placeholder or let user type
+            }
+        }
+
+        function generateCode() {
+            const url = document.getElementById('ytUrl').value;
+             // Regex for YouTube ID
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            
+            let videoId = 'dQw4w9WgXcQ'; // Default
+             if (match && match[2].length === 11) {
+                videoId = match[2];
+            }
+
+            const title = document.getElementById('title').value || 'New Video';
+            const category = document.getElementById('category').value;
+            const duration = document.getElementById('duration').value || '00:00';
+            const description = document.getElementById('description').value || 'No description';
+            const date = new Date().toISOString().split('T')[0];
+            const thumbUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+
+            // Update Preview
+            document.getElementById('prevTitle').innerText = title;
+            document.getElementById('prevDesc').innerText = description;
+            document.getElementById('prevThumb').src = thumbUrl;
+
+            // Generate JSON
+            const obj = {
+                id: Date.now().toString(),
+                title: title,
+                thumbnail: thumbUrl,
+                category: category,
+                duration: duration,
+                date: date,
+                description: description,
+                youtubeId: videoId
+            };
+
+            // Format as string object
+            const code = `    {
+        id: '${obj.id}',
+        title: '${obj.title.replace(/'/g, "\\'")}',
+        thumbnail: '${obj.thumbnail}',
+        category: '${obj.category}',
+        duration: '${obj.duration}',
+        date: '${obj.date}',
+        description: '${obj.description.replace(/'/g, "\\'")}',
+        youtubeId: '${obj.youtubeId}'
+    },`;
+
+            document.getElementById('outputCode').value = code;
+        }
+
+        function copyCode() {
+            const copyText = document.getElementById("outputCode");
+            copyText.select();
+            document.execCommand("copy");
+            alert("Code copied! Now paste it into videos.js");
+        }
+    </script>
+</body>
+</html>
